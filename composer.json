@@ -1,0 +1,41 @@
+{
+    "name": "yes-communication/communication",
+    "description": "Reusable Laravel communication package providing threads, messages, and participants.",
+    "type": "library",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "communication",
+        "threads",
+        "messaging"
+    ],
+    "require": {
+        "php": "^8.0.2",
+        "illuminate/database": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^7.0|^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^9.5|^10.0|^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "YesCommunication\\Communication\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "YesCommunication\\Communication\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "YesCommunication\\Communication\\CommunicationServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
