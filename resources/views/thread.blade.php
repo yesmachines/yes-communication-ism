@@ -1,7 +1,7 @@
 @php
     $threadId = $thread->id;
-    $fetchUrl = route('communication.threads.messages.index', $thread);
-    $storeUrl = route('communication.threads.messages.store', $thread);
+    $fetchUrl = route('communication.threads.messages.index', $threadId);
+    $storeUrl = route('communication.threads.messages.store', $threadId);
     $pollInterval = $pollInterval ?? 4000;
 
 @endphp
