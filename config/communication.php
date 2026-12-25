@@ -20,7 +20,7 @@ return [
     | config/database.php. When null, the application's default is used.
     |
     */
-    'database_connection' => env('COMMUNICATION_DB_CONNECTION'),
+    'database_connection' => env('COMMUNICATION_DB_CONNECTION', 'salescrm'),
 
     /*
     |--------------------------------------------------------------------------
