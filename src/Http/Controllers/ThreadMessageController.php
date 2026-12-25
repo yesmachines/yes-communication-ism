@@ -74,6 +74,10 @@ class ThreadMessageController extends Controller
     public function store(Request $request, CommunicationThread $thread): JsonResponse
     {
         $messagesTable = config('communication.table_names.messages', 'communication_messages');
+        $connection = config('communication.database_connection');
+        if ($connection) {
+            $messagesTable = $connection.'.'.$messagesTable;
+        }
 
         $validated = $request->validate([
             'message' => ['required', 'string', 'max:5000'],
