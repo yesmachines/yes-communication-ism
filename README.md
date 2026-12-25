@@ -1,4 +1,4 @@
-# Yes Communication (`yes-communication/communication`)
+# Yes Communication v8 (`yescommunication/communication_v8`)
 
 A reusable Laravel package providing communication threads, messages, and participants for multiple Laravel applications via Composer.
 
@@ -18,11 +18,11 @@ In your host Laravel application's `composer.json`, add a `path` repository and 
     "repositories": [
         {
             "type": "path",
-            "url": "../laravel-yes-communication"
+            "url": "../yes-communication-ism"
         }
     ],
     "require": {
-        "yes-communication/communication": "@dev"
+        "yescommunication/communication_v8": "@dev"
     }
 }
 ```
@@ -30,7 +30,7 @@ In your host Laravel application's `composer.json`, add a `path` repository and 
 Then run:
 
 ```bash
-composer update yes-communication/communication
+composer update yescommunication/communication_v8
 ```
 
 ### From a Git / VCS repository
@@ -42,7 +42,7 @@ Add the repository to your host Laravel application's `composer.json`:
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/your-org/yes-communication_v0.git"
+            "url": "https://github.com/yesmachines/yes-communication-ism.git"
         }
     ]
 }
@@ -51,18 +51,30 @@ Add the repository to your host Laravel application's `composer.json`:
 Then install:
 
 ```bash
-composer require yes-communication/communication
+composer require yescommunication/communication_v8
 ```
 
 ## Configuration & Migrations
 
-The service provider (`YesCommunication\Communication\CommunicationServiceProvider`) is registered automatically via Laravel package auto-discovery.
+The service provider (`YesCommunication\Communication_v8\CommunicationServiceProvider`) is registered automatically via Laravel package auto-discovery.
 
 Publish the configuration file if you want to customize table names, the `User` model, or enum values:
 
 ```bash
 php artisan vendor:publish --tag=communication-config
 ```
+
+To store communication tables on a named host database connection, set
+`COMMUNICATION_DB_CONNECTION` to that connection name. For example, if the host
+defines a `salescrm` connection in `config/database.php`, add this to its `.env`:
+
+```dotenv
+COMMUNICATION_DB_CONNECTION=salescrm
+```
+
+The package models and migrations will use that connection. If the communication
+tables already exist there and are managed separately, disable package migrations
+in the published configuration with `'load_migrations' => false`.
 
 Package migrations are loaded automatically by default (`load_migrations => true`). Run:
 
@@ -79,9 +91,9 @@ php artisan vendor:publish --tag=communication-migrations
 ## Usage
 
 ```php
-use YesCommunication\Communication\Models\CommunicationMessage;
-use YesCommunication\Communication\Models\CommunicationParticipant;
-use YesCommunication\Communication\Models\CommunicationThread;
+use YesCommunication\Communication_v8\Models\CommunicationMessage;
+use YesCommunication\Communication_v8\Models\CommunicationParticipant;
+use YesCommunication\Communication_v8\Models\CommunicationThread;
 
 $thread = CommunicationThread::create([
     'entity_id' => 101,

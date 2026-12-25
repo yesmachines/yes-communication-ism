@@ -1,6 +1,6 @@
 <?php
 
-namespace YesCommunication\Communication;
+namespace YesCommunication\Communication_v8;
 
 use Illuminate\Support\ServiceProvider;
 

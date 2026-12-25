@@ -13,6 +13,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Database Connection
+    |--------------------------------------------------------------------------
+    |
+    | Set this to a named connection from the host application's
+    | config/database.php. When null, the application's default is used.
+    |
+    */
+    'database_connection' => env('COMMUNICATION_DB_CONNECTION'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Load Package Migrations
     |--------------------------------------------------------------------------
     |

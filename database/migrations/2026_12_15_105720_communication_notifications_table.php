@@ -15,8 +15,9 @@ return new class extends Migration
         $tableName = config('communication.table_names.notifications', 'communication_notifications');
         $notificationTypes = config('communication.notification_types', ['initial', 'reply']);
         $defaultNotificationType = config('communication.default_notification_type', 'initial');
+        $connection = config('communication.database_connection') ?: config('database.default');
 
-        Schema::create($tableName, function (Blueprint $table) use ($notificationTypes, $defaultNotificationType) {
+        Schema::connection($connection)->create($tableName, function (Blueprint $table) use ($notificationTypes, $defaultNotificationType) {
             $table->id();
             $table->string('user_id')->nullable();
             $table->integer('message_id')->nullable();
@@ -32,6 +33,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        $tableName = config('communication.table_names.notifications', 'communication_notifications');
+        $connection = config('communication.database_connection') ?: config('database.default');
+
+        Schema::connection($connection)->dropIfExists($tableName);
     }
 };

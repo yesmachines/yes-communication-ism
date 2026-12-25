@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use YesCommunication\Communication\Http\Controllers\NotificationController;
-use YesCommunication\Communication\Http\Controllers\ThreadMessageController;
+use YesCommunication\Communication_v8\Http\Controllers\NotificationController;
+use YesCommunication\Communication_v8\Http\Controllers\ThreadMessageController;
 
 Route::middleware('web')
     ->prefix('communication')

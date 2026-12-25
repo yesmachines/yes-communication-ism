@@ -14,8 +14,9 @@ return new class extends Migration
         $tableName = config('communication.table_names.threads', 'communication_threads');
         $entityTypes = config('communication.entity_types', ['stock', 'order']);
         $statuses = config('communication.thread_statuses', ['open', 'closed']);
+        $connection = config('communication.database_connection') ?: config('database.default');
 
-        Schema::create($tableName, function (Blueprint $table) use ($entityTypes, $statuses) {
+        Schema::connection($connection)->create($tableName, function (Blueprint $table) use ($entityTypes, $statuses) {
             $table->id();
             $table->integer('entity_id')->nullable();
             $table->enum('entity_type', $entityTypes)->nullable();
@@ -32,7 +33,8 @@ return new class extends Migration
     public function down(): void
     {
         $tableName = config('communication.table_names.threads', 'communication_threads');
+        $connection = config('communication.database_connection') ?: config('database.default');
 
-        Schema::dropIfExists($tableName);
+        Schema::connection($connection)->dropIfExists($tableName);
     }
 };

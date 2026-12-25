@@ -1,5 +1,5 @@
 {
-    "name": "yes-communication/communication_v8",
+    "name": "yescommunication/communication_v8",
     "description": "Reusable Laravel communication package providing threads, messages, and participants.",
     "type": "library",
     "version": "1.0.0",
@@ -21,18 +21,18 @@
     },
     "autoload": {
         "psr-4": {
-            "YesCommunication\\Communication\\": "src/"
+            "YesCommunication\\Communication_v8\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "YesCommunication\\Communication\\Tests\\": "tests/"
+            "YesCommunication\\Communication_v8\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "YesCommunication\\Communication\\CommunicationServiceProvider"
+                "YesCommunication\\Communication_v8\\CommunicationServiceProvider"
             ]
         }
     },

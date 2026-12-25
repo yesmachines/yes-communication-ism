@@ -13,8 +13,9 @@ return new class extends Migration
     {
         $tableName = config('communication.table_names.messages', 'communication_messages');
         $messageTypes = config('communication.message_types', ['text', 'image', 'file']);
+        $connection = config('communication.database_connection') ?: config('database.default');
 
-        Schema::create($tableName, function (Blueprint $table) use ($messageTypes) {
+        Schema::connection($connection)->create($tableName, function (Blueprint $table) use ($messageTypes) {
             $table->id();
             $table->integer('thread_id')->nullable();
             $table->string('sender_id')->nullable();
@@ -32,7 +33,8 @@ return new class extends Migration
     public function down(): void
     {
         $tableName = config('communication.table_names.messages', 'communication_messages');
+        $connection = config('communication.database_connection') ?: config('database.default');
 
-        Schema::dropIfExists($tableName);
+        Schema::connection($connection)->dropIfExists($tableName);
     }
 };

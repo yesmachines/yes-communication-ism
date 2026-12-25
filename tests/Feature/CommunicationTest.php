@@ -1,12 +1,12 @@
 <?php
 
-namespace YesCommunication\Communication\Tests\Feature;
+namespace YesCommunication\Communication_v8\Tests\Feature;
 
 use Illuminate\Support\Facades\Schema;
-use YesCommunication\Communication\Models\CommunicationMessage;
-use YesCommunication\Communication\Models\CommunicationNotification;
-use YesCommunication\Communication\Models\CommunicationThread;
-use YesCommunication\Communication\Tests\TestCase;
+use YesCommunication\Communication_v8\Models\CommunicationMessage;
+use YesCommunication\Communication_v8\Models\CommunicationNotification;
+use YesCommunication\Communication_v8\Models\CommunicationThread;
+use YesCommunication\Communication_v8\Tests\TestCase;
 
 class CommunicationTest extends TestCase
 {
@@ -15,6 +15,15 @@ class CommunicationTest extends TestCase
         $this->assertTrue(Schema::hasTable('communication_threads'));
         $this->assertTrue(Schema::hasTable('communication_messages'));
         $this->assertTrue(Schema::hasTable('communication_notifications'));
+    }
+
+    public function test_models_use_the_configured_database_connection(): void
+    {
+        config(['communication.database_connection' => 'testing']);
+
+        $this->assertSame('testing', (new CommunicationMessage())->getConnection()->getName());
+        $this->assertSame('testing', (new CommunicationNotification())->getConnection()->getName());
+        $this->assertSame('testing', (new CommunicationThread())->getConnection()->getName());
     }
 
     public function test_thread_messages_and_notifications_relationships(): void

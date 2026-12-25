@@ -1,12 +1,11 @@
 <?php
 
-namespace YesCommunication\Communication\Models;
+namespace YesCommunication\Communication_v8\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class CommunicationMessage extends Model
+class CommunicationMessage extends CommunicationModel
 {
     /**
      * The attributes that are mass assignable.

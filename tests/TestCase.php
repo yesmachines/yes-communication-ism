@@ -1,10 +1,10 @@
 <?php
 
-namespace YesCommunication\Communication\Tests;
+namespace YesCommunication\Communication_v8\Tests;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Orchestra\Testbench\TestCase as Orchestra;
-use YesCommunication\Communication\CommunicationServiceProvider;
+use YesCommunication\Communication_v8\CommunicationServiceProvider;
 
 abstract class TestCase extends Orchestra
 {

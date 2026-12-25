@@ -1,11 +1,11 @@
 <?php
 
-namespace YesCommunication\Communication\Http\Controllers;
+namespace YesCommunication\Communication_v8\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use YesCommunication\Communication\Models\CommunicationNotification;
+use YesCommunication\Communication_v8\Models\CommunicationNotification;
 
 class NotificationController extends Controller
 {
