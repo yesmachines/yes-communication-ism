@@ -3,6 +3,8 @@
 namespace YesCommunication\Communication_v8\Tests\Feature;
 
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use YesCommunication\Communication_v8\Models\CommunicationMessage;
 use YesCommunication\Communication_v8\Models\CommunicationNotification;
 use YesCommunication\Communication_v8\Models\CommunicationThread;
@@ -24,6 +26,15 @@ class CommunicationTest extends TestCase
         $this->assertSame('testing', (new CommunicationMessage())->getConnection()->getName());
         $this->assertSame('testing', (new CommunicationNotification())->getConnection()->getName());
         $this->assertSame('testing', (new CommunicationThread())->getConnection()->getName());
+    }
+
+    public function test_sender_relationship_does_not_require_a_soft_delete_column(): void
+    {
+        config(['communication.user_model' => CommunicationSoftDeletingUser::class]);
+
+        $sql = (new CommunicationMessage())->sender()->getQuery()->toSql();
+
+        $this->assertStringNotContainsString('deleted_at', $sql);
     }
 
     public function test_thread_messages_and_notifications_relationships(): void
@@ -65,4 +76,9 @@ class CommunicationTest extends TestCase
         $this->assertCount(1, CommunicationNotification::unread()->forUser('alice@example.com')->get());
         $this->assertCount(1, CommunicationThread::open()->forEntity('order', 42)->get());
     }
+}
+
+class CommunicationSoftDeletingUser extends Model
+{
+    use SoftDeletes;
 }

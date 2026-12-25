@@ -52,11 +52,7 @@ class CommunicationThread extends CommunicationModel
      */
     public function creator(): BelongsTo
     {
-        return $this->belongsTo(
-            config('communication.user_model', \App\Models\User::class),
-            'created_by',
-            'email'
-        );
+        return $this->belongsToCommunicationUser('created_by');
     }
 
     /**

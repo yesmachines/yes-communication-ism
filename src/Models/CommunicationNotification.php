@@ -45,11 +45,7 @@ class CommunicationNotification extends CommunicationModel
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(
-            config('communication.user_model', \App\Models\User::class),
-            'user_id',
-            'email'
-        );
+        return $this->belongsToCommunicationUser('user_id');
     }
 
     /**

@@ -54,11 +54,7 @@ class CommunicationMessage extends CommunicationModel
      */
     public function sender(): BelongsTo
     {
-        return $this->belongsTo(
-            config('communication.user_model', \App\Models\User::class),
-            'sender_id',
-            'email'
-        );
+        return $this->belongsToCommunicationUser('sender_id');
     }
 
     /**
